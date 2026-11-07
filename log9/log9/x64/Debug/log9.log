@@ -1,0 +1,11 @@
+﻿  graph_utils.c
+  main.c
+C:\Users\Пользователь\source\repos\log9\main.c(9,11): warning C4244: функция: преобразование "time_t" в "unsigned int", возможна потеря данных
+C:\Users\Пользователь\source\repos\log9\main.c(70,84): warning C4474: "printf" : для строки формата передано слишком много аргументов
+      C:\Users\Пользователь\source\repos\log9\main.c(70,84):
+      заполнители и их параметры ожидают переменное число аргументов в количестве 0, но было предоставлено 1
+  
+  task1.c
+  task2.c
+  Создание кода...
+  log9.vcxproj -> C:\Users\Пользователь\source\repos\log9\x64\Debug\log9.exe
