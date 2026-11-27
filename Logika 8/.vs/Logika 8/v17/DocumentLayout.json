@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\admin\\source\\repos\\Logika 8\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4360606C-E3C5-4E2E-9E8C-AF7CC808EA61}|Logika 8.vcxproj|C:\\Users\\admin\\source\\repos\\Logika 8\\Logika 8.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{4360606C-E3C5-4E2E-9E8C-AF7CC808EA61}|Logika 8.vcxproj|solutionrelative:Logika 8.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Logika 8.cpp",
+              "DocumentMoniker": "C:\\Users\\admin\\source\\repos\\Logika 8\\Logika 8.cpp",
+              "RelativeDocumentMoniker": "Logika 8.cpp",
+              "ToolTip": "C:\\Users\\admin\\source\\repos\\Logika 8\\Logika 8.cpp",
+              "RelativeToolTip": "Logika 8.cpp",
+              "ViewState": "AgIAAGUBAAAAAAAAAAAAAGYBAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-10-29T15:39:13.125Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
