@@ -13,21 +13,13 @@ typedef struct GraphAdjList {
     Node** adjLists;
 } GraphAdjList;
 
-typedef struct Queue {
-    int* items;
-    int front;
-    int rear;
-    int capacity;
-} Queue;
-
-Queue* createQueue(int capacity);
-bool isEmpty(Queue* q);
-void push(Queue* q, int value);
-int pop(Queue* q);
-void freeQueue(Queue* q);
+void queue_push(int value);
+int queue_pop(void);
+bool queue_is_empty(void);
 
 GraphAdjList* createGraphAdjList(int vertices);
 void addEdge(GraphAdjList* graph, int src, int dest);
+void printGraphAdjList(GraphAdjList* graph);
 void freeGraphAdjList(GraphAdjList* graph);
 
 void bfsMatrixDist(int** matrix, int n, int start, int* dist);

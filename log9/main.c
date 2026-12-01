@@ -1,23 +1,40 @@
+#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include "graph.h"
 #include <locale.h>
+#include "graph.h"
 
-int main() {
-    setlocale(LC_ALL, "Russian");
-    srand(time(NULL));
+#ifdef _WIN32
+#include <windows.h>
+double get_time_sec(void) {
+    LARGE_INTEGER freq, counter;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&counter);
+    return (double)counter.QuadPart / (double)freq.QuadPart;
+}
+#else
+double get_time_sec(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return ts.tv_sec + ts.tv_nsec * 1e-9;
+}
+#endif
+
+int main(void) {
+    setlocale(LC_ALL, "Rus");
+    srand((unsigned int)time(NULL));
 
     int n;
     double probability;
 
-    printf("Введите количество вершин графа: ");
+    printf("1) Введите количество вершин графа: ");
     if (scanf("%d", &n) != 1 || n <= 0) {
         printf("Некорректный ввод количества вершин.\n");
         return 1;
     }
 
-    printf("Введите процент появления ребер (0-100): ");
+    printf("2) Введите процент появления ребер: ");
     if (scanf("%lf", &probability) != 1 || probability < 0 || probability > 100) {
         printf("Некорректный ввод вероятности.\n");
         return 1;
@@ -32,10 +49,10 @@ int main() {
 
     for (int i = 0; i < n; i++) {
         for (int j = i; j < n; j++) {
-            double r = (double)rand() / RAND_MAX * 100;
+            double r = (double)rand() / RAND_MAX * 100.0;
             if (r < probability) {
                 matrix[i][j] = 1;
-                matrix[j][i] = 1; 
+                matrix[j][i] = 1;
             }
             else {
                 matrix[i][j] = 0;
@@ -45,59 +62,73 @@ int main() {
     }
 
     for (int i = 0; i < n; i++) {
-        for (int j = 0; j < n; j++) {
+        for (int j = n - 1; j >= 0; j--) {
             if (matrix[i][j] == 1) {
                 addEdge(adjListGraph, i, j);
             }
         }
     }
 
-    if (n <= 15) {
-        printf("\nСгенерированная матрица смежности:\n");
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) printf("%d ", matrix[i][j]);
-            printf("\n");
+    printf("\nСгенерированная матрица смежности:\n");
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            printf("%d ", matrix[i][j]);
         }
-    }
-    else {
-        printf("\nГраф слишком большой (N = %d), вывод матрицы пропущен.\n", n);
+        printf("\n");
     }
 
-    int start_node = 0;
+    printGraphAdjList(adjListGraph);
+
+    int start_node;
+    printf("\nВведите стартовую вершину: ", n - 1);
+    if (scanf("%d", &start_node) != 1 || start_node < 0 || start_node >= n) {
+        printf("Некорректный ввод стартовой вершины.\n");
+        for (int i = 0; i < n; i++) free(matrix[i]);
+        free(matrix);
+        freeGraphAdjList(adjListGraph);
+        return 1;
+    }
+
     int* dist = (int*)malloc(n * sizeof(int));
-    clock_t start_t, end_t;
+    double t1, t2;
 
     printf("\nЗАМЕРЫ ВРЕМЕНИ И РАБОТЫ АЛГОРИТМОВ\n", start_node);
 
-    start_t = clock();
+    // 1. BFS (Матрица)
+    t1 = get_time_sec();
     bfsMatrixDist(matrix, n, start_node, dist);
-    end_t = clock();
-    printf("1. BFS (Матрица смежности): Время = %.6f сек.\n", (double)(end_t - start_t) / CLOCKS_PER_SEC);
+    t2 = get_time_sec();
+    printf("1. BFS (Матрица смежности): Время = %.6f сек.\n", t2 - t1);
+    printf("   Расстояния: ");
+    for (int i = 0; i < n; i++) printf("[%d:%d] ", i, dist[i]);
+    printf("\n\n");
 
-    start_t = clock();
+    // 2. BFS (Списки)
+    t1 = get_time_sec();
     bfsListDist(adjListGraph, start_node, dist);
-    end_t = clock();
-    printf("2. BFS (Списки смежности):  Время = %.6f сек.\n", (double)(end_t - start_t) / CLOCKS_PER_SEC);
-    if (n <= 20) {
-        printf("   Расстояния (BFS): ");
-        for (int i = 0; i < n; i++) printf("[%d:%d] ", i, dist[i]);
-        printf("\n");
-    }
+    t2 = get_time_sec();
+    printf("2. BFS (Списки смежности):  Время = %.6f сек.\n", t2 - t1);
+    printf("   Расстояния: ");
+    for (int i = 0; i < n; i++) printf("[%d:%d] ", i, dist[i]);
+    printf("\n\n");
 
-    start_t = clock();
+    // 3. DFS (Матрица)
+    t1 = get_time_sec();
     dfsMatrixDist(matrix, n, start_node, dist);
-    end_t = clock();
-    printf("3. DFS (Матрица смежности): Время = %.6f сек.\n", (double)(end_t - start_t) / CLOCKS_PER_SEC);
+    t2 = get_time_sec();
+    printf("3. DFS (Матрица смежности): Время = %.6f сек.\n", t2 - t1);
+    printf("   Расстояния: ");
+    for (int i = 0; i < n; i++) printf("[%d:%d] ", i, dist[i]);
+    printf("\n\n");
 
-    start_t = clock();
+    // 4. DFS (Списки)
+    t1 = get_time_sec();
     dfsListDist(adjListGraph, start_node, dist);
-    end_t = clock();
-    printf("4. DFS (Списки смежности):  Время = %.6f сек.\n", (double)(end_t - start_t) / CLOCKS_PER_SEC);
-    if (n <= 20) {
-        printf("   Расстояния (DFS): ");
-        for (int i = 0; i < n; i++) printf("[%d:%d] ", i, dist[i]);
-        printf("\n");
-    }
+    t2 = get_time_sec();
+    printf("4. DFS (Списки смежности):  Время = %.6f сек.\n", t2 - t1);
+    printf("   Расстояния: ");
+    for (int i = 0; i < n; i++) printf("[%d:%d] ", i, dist[i]);
+    printf("\n");
 
     free(dist);
     for (int i = 0; i < n; i++) free(matrix[i]);
