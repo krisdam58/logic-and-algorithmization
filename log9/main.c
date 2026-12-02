@@ -21,6 +21,27 @@ double get_time_sec(void) {
 }
 #endif
 
+
+void printDistanceMatrix(const char* title, int** distMatrix, int n) {
+    
+    printf("     ");
+    for (int j = 0; j < n; j++) {
+        printf("%3d ", j);
+    }
+    printf("\n");
+    for (int j = 0; j < n; j++) {
+    }
+    printf("\n");
+
+    for (int i = 0; i < n; i++) {
+        printf("%3d  ", i);
+        for (int j = 0; j < n; j++) {
+            printf("%3d ", distMatrix[i][j]);
+        }
+        printf("\n");
+    }
+}
+
 int main(void) {
     setlocale(LC_ALL, "Rus");
     srand((unsigned int)time(NULL));
@@ -53,8 +74,7 @@ int main(void) {
             if (r < probability) {
                 matrix[i][j] = 1;
                 matrix[j][i] = 1;
-            }
-            else {
+            } else {
                 matrix[i][j] = 0;
                 matrix[j][i] = 0;
             }
@@ -80,7 +100,7 @@ int main(void) {
     printGraphAdjList(adjListGraph);
 
     int start_node;
-    printf("\nВведите стартовую вершину: ", n - 1);
+    printf("\n3) Введите стартовую вершину (от 0 до %d): ", n - 1);
     if (scanf("%d", &start_node) != 1 || start_node < 0 || start_node >= n) {
         printf("Некорректный ввод стартовой вершины.\n");
         for (int i = 0; i < n; i++) free(matrix[i]);
@@ -92,9 +112,6 @@ int main(void) {
     int* dist = (int*)malloc(n * sizeof(int));
     double t1, t2;
 
-    printf("\nЗАМЕРЫ ВРЕМЕНИ И РАБОТЫ АЛГОРИТМОВ\n", start_node);
-
-    // 1. BFS (Матрица)
     t1 = get_time_sec();
     bfsMatrixDist(matrix, n, start_node, dist);
     t2 = get_time_sec();
@@ -103,7 +120,6 @@ int main(void) {
     for (int i = 0; i < n; i++) printf("[%d:%d] ", i, dist[i]);
     printf("\n\n");
 
-    // 2. BFS (Списки)
     t1 = get_time_sec();
     bfsListDist(adjListGraph, start_node, dist);
     t2 = get_time_sec();
@@ -112,7 +128,6 @@ int main(void) {
     for (int i = 0; i < n; i++) printf("[%d:%d] ", i, dist[i]);
     printf("\n\n");
 
-    // 3. DFS (Матрица)
     t1 = get_time_sec();
     dfsMatrixDist(matrix, n, start_node, dist);
     t2 = get_time_sec();
@@ -121,7 +136,6 @@ int main(void) {
     for (int i = 0; i < n; i++) printf("[%d:%d] ", i, dist[i]);
     printf("\n\n");
 
-    // 4. DFS (Списки)
     t1 = get_time_sec();
     dfsListDist(adjListGraph, start_node, dist);
     t2 = get_time_sec();
@@ -130,9 +144,32 @@ int main(void) {
     for (int i = 0; i < n; i++) printf("[%d:%d] ", i, dist[i]);
     printf("\n");
 
-    free(dist);
-    for (int i = 0; i < n; i++) free(matrix[i]);
+    int** distMatrix = (int**)malloc(n * sizeof(int*));
+    for (int i = 0; i < n; i++) {
+        distMatrix[i] = (int*)malloc(n * sizeof(int));
+    }
+
+    //printf("\nМатрица растояний для BFS:\n");
+    for (int i = 0; i < n; i++) {
+        bfsMatrixDist(matrix, n, i, distMatrix[i]);
+    }
+    printDistanceMatrix("Матрица расстояний — BFS (по матрице смежности)", distMatrix, n);
+    printf("\n");
+
+
+    //printf("\nМатрица растояний для DFS:\n");
+    for (int i = 0; i < n; i++) {
+        dfsMatrixDist(matrix, n, i, distMatrix[i]);
+    }
+    printDistanceMatrix("Матрица расстояний — DFS (по матрице смежности)", distMatrix, n);
+       printf("\n");
+    for (int i = 0; i < n; i++) {
+        free(distMatrix[i]);
+        free(matrix[i]);
+    }
+    free(distMatrix);
     free(matrix);
+    free(dist);
     freeGraphAdjList(adjListGraph);
 
     return 0;

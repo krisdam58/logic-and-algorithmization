@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "C:\\\u0423\u043D\u0438\u0432\u0435\u0440\u0441\u0438\u0442\u0435\u0442\\2 \u043A\u0443\u0440\u0441\\\u043B\u043E\u0433\u0438\u043A\u0430\\9\\logic-and-algorithmization\\log9\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5B60F61E-422B-45F8-A60D-74C30D510A7A}|log9.vcxproj|C:\\\u0423\u043D\u0438\u0432\u0435\u0440\u0441\u0438\u0442\u0435\u0442\\2 \u043A\u0443\u0440\u0441\\\u043B\u043E\u0433\u0438\u043A\u0430\\9\\logic-and-algorithmization\\log9\\task1.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5B60F61E-422B-45F8-A60D-74C30D510A7A}|log9.vcxproj|solutionrelative:task1.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5B60F61E-422B-45F8-A60D-74C30D510A7A}|log9.vcxproj|C:\\\u0423\u043D\u0438\u0432\u0435\u0440\u0441\u0438\u0442\u0435\u0442\\2 \u043A\u0443\u0440\u0441\\\u043B\u043E\u0433\u0438\u043A\u0430\\9\\logic-and-algorithmization\\log9\\main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5B60F61E-422B-45F8-A60D-74C30D510A7A}|log9.vcxproj|solutionrelative:main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5B60F61E-422B-45F8-A60D-74C30D510A7A}|log9.vcxproj|C:\\\u0423\u043D\u0438\u0432\u0435\u0440\u0441\u0438\u0442\u0435\u0442\\2 \u043A\u0443\u0440\u0441\\\u043B\u043E\u0433\u0438\u043A\u0430\\9\\logic-and-algorithmization\\log9\\task1.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5B60F61E-422B-45F8-A60D-74C30D510A7A}|log9.vcxproj|solutionrelative:task1.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5B60F61E-422B-45F8-A60D-74C30D510A7A}|log9.vcxproj|C:\\\u0423\u043D\u0438\u0432\u0435\u0440\u0441\u0438\u0442\u0435\u0442\\2 \u043A\u0443\u0440\u0441\\\u043B\u043E\u0433\u0438\u043A\u0430\\9\\logic-and-algorithmization\\log9\\task2.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -30,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
@@ -42,8 +42,7 @@
               "RelativeToolTip": "graph.h",
               "ViewState": "AgIAAAwAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-11-07T16:56:50.765Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-07T16:56:50.765Z"
             },
             {
               "$type": "Document",
@@ -55,25 +54,24 @@
               "RelativeToolTip": "graph_utils.c",
               "ViewState": "AgIAAFQAAAAAAAAAAAAAADUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-11-07T16:57:51.095Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-07T16:57:51.095Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "main.c",
               "DocumentMoniker": "C:\\\u0423\u043D\u0438\u0432\u0435\u0440\u0441\u0438\u0442\u0435\u0442\\2 \u043A\u0443\u0440\u0441\\\u043B\u043E\u0433\u0438\u043A\u0430\\9\\logic-and-algorithmization\\log9\\main.c",
               "RelativeDocumentMoniker": "main.c",
               "ToolTip": "C:\\\u0423\u043D\u0438\u0432\u0435\u0440\u0441\u0438\u0442\u0435\u0442\\2 \u043A\u0443\u0440\u0441\\\u043B\u043E\u0433\u0438\u043A\u0430\\9\\logic-and-algorithmization\\log9\\main.c",
               "RelativeToolTip": "main.c",
-              "ViewState": "AgIAAGYAAAAAAAAAAAAAAIMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAJYAAAAAAAAAAAAAAKYAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2026-11-07T16:59:16.416Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "task1.c",
               "DocumentMoniker": "C:\\\u0423\u043D\u0438\u0432\u0435\u0440\u0441\u0438\u0442\u0435\u0442\\2 \u043A\u0443\u0440\u0441\\\u043B\u043E\u0433\u0438\u043A\u0430\\9\\logic-and-algorithmization\\log9\\task1.c",
               "RelativeDocumentMoniker": "task1.c",
@@ -81,8 +79,7 @@
               "RelativeToolTip": "task1.c",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-11-07T16:58:14.654Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-07T16:58:14.654Z"
             },
             {
               "$type": "Document",
@@ -94,8 +91,7 @@
               "RelativeToolTip": "task2.c",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
-              "WhenOpened": "2026-11-07T16:58:45.205Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-07T16:58:45.205Z"
             }
           ]
         }

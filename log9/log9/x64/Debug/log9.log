@@ -1,2 +1,6 @@
-﻿  task1.c
+﻿  main.c
+C:\Университет\2 курс\логика\9\logic-and-algorithmization\log9\main.c(1,9): warning C4005: _CRT_SECURE_NO_WARNINGS: изменение макроопределения
+      C:\Университет\2 курс\логика\9\logic-and-algorithmization\log9\main.c(1,9):
+      "_CRT_SECURE_NO_WARNINGS" ранее объявлен в командной строке
+  
   log9.vcxproj -> C:\Университет\2 курс\логика\9\logic-and-algorithmization\log9\x64\Debug\log9.exe
